@@ -1,4 +1,29 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Cierre SB77 2026</title>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}
+/* effort points explainer */
+.ep{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:18px;align-items:stretch}
+.ep-eq{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2vw,36px);padding:clamp(18px,2.4vw,40px)}
+.ep-side{display:flex;flex-direction:column;align-items:center;gap:6px}
+.ep-n{font-family:var(--f-display);font-weight:700;font-size:clamp(72px,9vw,170px);line-height:.9;color:var(--cyan);text-shadow:0 0 calc(24px*var(--glow)) var(--cyan)}
+.ep-n.ep-h{color:var(--pink);text-shadow:0 0 calc(24px*var(--glow)) var(--pink)}
+.ep-u{font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.16em;text-align:center;font-size:clamp(12px,.95vw,18px);color:var(--ink2)}
+.ep-approx{font-family:var(--f-display);font-size:clamp(56px,6vw,120px);line-height:1;color:var(--ink);opacity:.85}
+.ep-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ep-cards .aic{grid-column:auto}
+.ep-flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+.ep-flow span{font-family:var(--f-mono);font-size:clamp(13px,.95vw,18px);padding:3px 10px;border:1px solid color-mix(in oklab,var(--c) 55%,var(--line))}
+.ep-flow i{flex:0 0 22px;height:1px;background:var(--c);box-shadow:0 0 6px var(--c);position:relative}
+.ep-flow i::after{content:"";position:absolute;right:-1px;top:-3px;border-left:6px solid var(--c);border-top:3.5px solid transparent;border-bottom:3.5px solid transparent}
+.eps{display:grid;grid-template-columns:repeat(26,minmax(0,1fr));gap:4px;margin-top:18px;padding-top:22px;position:relative}
+.eps-c{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px}
+.eps-c i{display:block;width:100%;height:clamp(14px,1.6vh,24px);background:linear-gradient(180deg,var(--violet),color-mix(in oklab,var(--violet) 40%,transparent));box-shadow:0 0 calc(8px*var(--glow)) color-mix(in oklab,var(--violet) 60%,transparent);
+  transform-origin:left;transform:scaleX(1);transition:transform .25s ease calc(var(--i)*35ms + 450ms)}
+.slide:not(.in) .eps-c i{transform:scaleX(0)}
+.eps-c b{font-family:var(--f-mono);font-weight:400;font-size:clamp(9px,.7vw,14px);color:var(--ink2)}
+.eps-c em{position:absolute;top:-22px;left:0;font-style:normal;font-family:var(--f-mono);font-size:clamp(10px,.75vw,15px);text-transform:uppercase;letter-spacing:.1em;color:var(--cyan)}
+.eps-c.ms::before{content:"";position:absolute;left:-2px;top:-22px;bottom:0;width:1px;background:var(--line)}
+@media (max-width:900px){.ep{grid-template-columns:minmax(0,1fr)}.eps{grid-template-columns:repeat(13,minmax(0,1fr));row-gap:28px}}
+@media (max-width:560px){.ep-cards{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><title>Cierre SB77 2026</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -485,6 +510,43 @@ h2{font-size:clamp(30px,3.3vw,64px)}
   </div>
 </section>
 
+<section class="slide" data-id="effort-points" aria-label="¿Qué son los Effort Points?">
+  <div class="wrap">
+    <div class="eyebrow">Antes de empezar · Cómo medimos</div>
+    <h2>¿Qué son los <span class="neon">Effort Points</span>?</h2>
+    <div class="ep">
+      <div class="ep-eq panel reveal" data-d="0" aria-label="1 punto aproximadamente igual a 1 hora de trabajo">
+        <div class="ep-side"><span class="ep-n">1</span><span class="ep-u">punto de<br>esfuerzo</span></div>
+        <span class="ep-approx">≈</span>
+        <div class="ep-side"><span class="ep-n ep-h">1</span><span class="ep-u">hora de<br>trabajo</span></div>
+      </div>
+      <div class="ai ep-cards">
+        <article class="aic panel reveal" data-d="120" style="--c:var(--cyan)">
+          <span class="tag">Medida</span>
+          <h3>Conteo general de las horas de trabajo</h3>
+          <p>1 punto ≈ 1 hora de trabajo.</p>
+        </article>
+        <article class="aic panel reveal" data-d="200" style="--c:var(--pink)">
+          <span class="tag">Alcance</span>
+          <h3>Todas las tareas del año, en puntos</h3>
+          <div class="pills"><span>Niño</span><span>Bestia</span><span>Internos</span></div>
+        </article>
+        <article class="aic panel reveal" data-d="280" style="--c:var(--blue)">
+          <span class="tag">Registro</span>
+          <h3>Se registran en Notion, se analizan en Sheets</h3>
+          <div class="ep-flow"><span>Notion</span><i></i><span>Sheets</span><i></i><span>Estadísticas</span></div>
+        </article>
+        <article class="aic panel reveal" data-d="360" style="--c:var(--violet)">
+          <span class="tag">Sprints</span>
+          <h3>Periodos de 2 semanas</h3>
+          <p>Separan conjuntos de tareas y sus puntos de esfuerzo.</p>
+        </article>
+      </div>
+    </div>
+    <div class="eps reveal" data-d="420" aria-label="El año dividido en 26 sprints de 2 semanas"><div class="eps-c ms" style="--i:0"><em>ene</em><i></i><b>S1</b></div><div class="eps-c" style="--i:1"><i></i><b>S2</b></div><div class="eps-c ms" style="--i:2"><em>feb</em><i></i><b>S3</b></div><div class="eps-c" style="--i:3"><i></i><b>S4</b></div><div class="eps-c ms" style="--i:4"><em>mar</em><i></i><b>S5</b></div><div class="eps-c" style="--i:5"><i></i><b>S6</b></div><div class="eps-c" style="--i:6"><i></i><b>S7</b></div><div class="eps-c ms" style="--i:7"><em>abr</em><i></i><b>S8</b></div><div class="eps-c" style="--i:8"><i></i><b>S9</b></div><div class="eps-c ms" style="--i:9"><em>may</em><i></i><b>S10</b></div><div class="eps-c" style="--i:10"><i></i><b>S11</b></div><div class="eps-c ms" style="--i:11"><em>jun</em><i></i><b>S12</b></div><div class="eps-c" style="--i:12"><i></i><b>S13</b></div><div class="eps-c ms" style="--i:13"><em>jul</em><i></i><b>S14</b></div><div class="eps-c" style="--i:14"><i></i><b>S15</b></div><div class="eps-c ms" style="--i:15"><em>ago</em><i></i><b>S16</b></div><div class="eps-c" style="--i:16"><i></i><b>S17</b></div><div class="eps-c" style="--i:17"><i></i><b>S18</b></div><div class="eps-c ms" style="--i:18"><em>sep</em><i></i><b>S19</b></div><div class="eps-c" style="--i:19"><i></i><b>S20</b></div><div class="eps-c ms" style="--i:20"><em>oct</em><i></i><b>S21</b></div><div class="eps-c" style="--i:21"><i></i><b>S22</b></div><div class="eps-c ms" style="--i:22"><em>nov</em><i></i><b>S23</b></div><div class="eps-c" style="--i:23"><i></i><b>S24</b></div><div class="eps-c ms" style="--i:24"><em>dic</em><i></i><b>S25</b></div><div class="eps-c" style="--i:25"><i></i><b>S26</b></div></div>
+  </div>
+</section>
+
 <section class="slide" data-id="portada" aria-label="Portada">
   <div class="wrap">
     <div class="eyebrow">Spaceboy 77 · Producción · 2026</div>
@@ -821,7 +883,7 @@ h2{font-size:clamp(30px,3.3vw,64px)}
 </main>
 
 <div class="bottom">
-  <div class="count" id="count">1 / 18</div>
+  <div class="count" id="count">1 / 19</div>
   <div class="progress"><i id="prog"></i></div>
   <button class="navbtn" id="fs" aria-label="Pantalla completa" title="Pantalla completa (F)">⛶</button>
   <button class="navbtn" id="prev" aria-label="Slide anterior">←</button>
