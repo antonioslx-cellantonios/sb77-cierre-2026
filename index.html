@@ -617,10 +617,6 @@ html.fx .deck{perspective:1600px;perspective-origin:50% 42%}
 html.fx .slide{transform:translate3d(0,0,110px);transition:opacity .55s ease,transform .75s cubic-bezier(.18,.8,.22,1),visibility 0s linear .75s}
 html.fx .slide.before{transform:translate3d(0,0,-260px)}
 html.fx .slide.active{transform:none;transition:opacity .55s ease,transform .75s cubic-bezier(.18,.8,.22,1)}
-/* parallax por capas (las variables las mueve el JS sólo en la slide activa) */
-html.fx .slide.active .wrap>.eyebrow{translate:calc(var(--px,0)*-5px) calc((var(--py,0) + 1)*-1.5px)}
-html.fx .slide.active .wrap>h1,html.fx .slide.active .wrap>h2{translate:calc(var(--px,0)*-8px) calc((var(--py,0) + 1)*-2.5px)}
-html.fx .slide.active .wrap>:not(.eyebrow):not(h1):not(h2){translate:calc(var(--px,0)*-14px) calc((var(--py,0) + 1)*-4px)}
 /* paneles que se inclinan hacia el cursor, con reflejo de luz */
 html.fx .tilting{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0)!important;
   transition:transform .14s ease-out,opacity .45s ease!important;transition-delay:0s!important;will-change:transform}
@@ -645,6 +641,8 @@ html.fx .fxhud.r{right:10px;transform:translateY(-50%)}
 .fxhud b{color:var(--cyan);font-weight:400}
 .fxhud i{display:inline-block;width:1px;height:26px;margin:10px 0;background:var(--line);vertical-align:middle}
 @media (max-width:1100px){html.fx .fxhud{display:none}}
+.fxripple{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:25;display:none}
+html.fx .fxripple{display:block}
 .fxtoast{position:fixed;left:50%;bottom:78px;transform:translate(-50%,8px);z-index:30;padding:6px 14px;pointer-events:none;opacity:0;
   font-family:var(--f-mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);border:1px solid var(--line);
   background:color-mix(in oklab,var(--surface) 85%,transparent);transition:opacity .25s ease,transform .25s ease}
@@ -2025,7 +2023,6 @@ function fxColors(){const cs=getComputedStyle(root0);fxCol={c:cs.getPropertyValu
 const root0=document.documentElement; fxColors();
 matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",fxColors);
 let px=0,py=0,tx=0,ty=0,lastMove=-1e9,fxPhase=0,icoA=0,icoT=0,fxLastT=0,fxXYt=0;
-addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return; tx=(e.clientX/innerWidth-.5)*2; ty=(e.clientY/innerHeight-.5)*2; lastMove=performance.now();},{passive:true});
 function fxIcoTarget(){const s=slides[cur]; if(!s)return null;
   if(s.classList.contains("intro")){const l=s.querySelector(".intro-logo"); if(l){const r=l.getBoundingClientRect(); if(r.width)return {x:r.left+r.width/2,y:r.top+r.height/2,r:r.width*.36};}}
   if(s.classList.contains("end")){const p=s.querySelector(".poster"); const r=p&&p.getBoundingClientRect();
@@ -2068,10 +2065,8 @@ function fxHasVideo(){const s=slides[cur]; return !!(s&&s.querySelector("video")
 function fxLoop(t){ requestAnimationFrame(fxLoop);
   if(!fxOn()||document.hidden)return;
   if(t-fxLastT<33)return; const dt=Math.min(100,t-fxLastT); fxLastT=t;
-  const idle=t-lastMove>3500;
-  const gx=idle?Math.sin(t*.00023)*.45:tx, gy=idle?Math.sin(t*.00017+1)*.3:ty;
+  const gx=Math.sin(t*.00023)*.45, gy=Math.sin(t*.00017+1)*.3;
   px+=(gx-px)*.07; py+=(gy-py)*.07;
-  const s=slides[cur]; if(s){s.style.setProperty("--px",px.toFixed(3)); s.style.setProperty("--py",py.toFixed(3));}
   if(t-fxXYt>120){fxXYt=t; const e=document.getElementById("fxXY"); if(e)e.textContent="X"+(px<0?"−":"+")+Math.abs(px).toFixed(2)+" Y"+(py<0?"−":"+")+Math.abs(py).toFixed(2);}
   const still=fxHasVideo();
   if(!still){fxPhase=(fxPhase+dt*.00018)%1; icoT+=dt*.00022; for(const q of fxP){q.y-=dt*.000012*(.4+q.z); if(q.y<-1.1){q.y=1.1;q.x=Math.random()*2-1;}}}
@@ -2086,13 +2081,14 @@ function fxUntilt(el){ if(!el)return; el.classList.remove("tilting"); el.classLi
   el.style.removeProperty("--rx"); el.style.removeProperty("--ry"); setTimeout(()=>el.classList.remove("tilt-out"),600);}
 document.addEventListener("pointermove",e=>{
   if(e.pointerType!=="mouse"||!fxOn())return;
-  const s=slides[cur]; let el=e.target.closest&&e.target.closest(FX_TILT);
+  const s=slides[cur]; let el=(e.target.closest&&e.target.closest(FX_TILT))||null;
   if(el&&(!s||!s.contains(el)||!s.classList.contains("in")||el.closest(".evcollage")))el=null;
   if(el!==fxTiltEl){ if(fxTiltEl)fxUntilt(fxTiltEl);
     if(el&&getComputedStyle(el).transform!=="none"&&!el.classList.contains("tilt-out"))el=null;
     fxTiltEl=el; if(!el)return;
     if(!el.querySelector(":scope>.fxsheen")){ if(getComputedStyle(el).position==="static")el.style.position="relative"; el.append(h("i",{class:"fxsheen","aria-hidden":"true"}));}
     el.classList.remove("tilt-out"); el.classList.add("tilting");}
+  if(!el)return;
   const r=el.getBoundingClientRect(), nx=(e.clientX-r.left)/r.width, ny=(e.clientY-r.top)/r.height;
   const m=Math.max(.7,Math.min(5,5*300/Math.max(r.width,r.height)));
   el.style.setProperty("--ry",((nx-.5)*2*m).toFixed(2)+"deg"); el.style.setProperty("--rx",(-(ny-.5)*2*m).toFixed(2)+"deg");
@@ -2100,12 +2096,34 @@ document.addEventListener("pointermove",e=>{
 },{passive:true});
 document.addEventListener("pointerleave",()=>{fxUntilt(fxTiltEl);fxTiltEl=null;});
 
+/* estela del mouse: ondas de agua iridiscentes */
+const fxRp=document.createElement("canvas"); fxRp.className="fxripple"; fxRp.setAttribute("aria-hidden","true"); document.body.append(fxRp);
+const rctx=fxRp.getContext("2d"); let rW=0,rH=0,rD=1;
+function rSize(){rD=Math.min(1.5,devicePixelRatio||1); rW=innerWidth; rH=innerHeight; fxRp.width=Math.round(rW*rD); fxRp.height=Math.round(rH*rD);} rSize(); addEventListener("resize",rSize);
+const fxRings=[]; let rLast=null, rRun=false;
+function rAdd(x,y,big){const t=performance.now(); fxRings.push({x,y,t0:t,h:(t*.05)%360,big}); if(fxRings.length>28)fxRings.shift(); if(!rRun){rRun=true;requestAnimationFrame(rTick);}}
+addEventListener("pointermove",e=>{ if(e.pointerType!=="mouse"||reduced||!fxOn())return; const t=performance.now();
+  if(rLast&&Math.hypot(e.clientX-rLast.x,e.clientY-rLast.y)<16&&t-rLast.t<110)return;
+  rLast={x:e.clientX,y:e.clientY,t}; rAdd(e.clientX,e.clientY,0);},{passive:true});
+addEventListener("pointerdown",e=>{ if(e.pointerType==="mouse"&&!reduced&&fxOn())rAdd(e.clientX,e.clientY,1);},{passive:true});
+function rTick(t){ rctx.setTransform(rD,0,0,rD,0,0); rctx.clearRect(0,0,rW,rH);
+  const light=fxCol.g<.7; rctx.globalCompositeOperation=light?"source-over":"lighter";
+  for(let i=fxRings.length-1;i>=0;i--){const r=fxRings[i], life=r.big?1400:950, p=(t-r.t0)/life;
+    if(p>=1){fxRings.splice(i,1);continue;} if(p<0)continue;
+    const e=1-Math.pow(1-p,3), R=(r.big?95:44)*e+2, a=(1-p)*(light?.6:.62), waves=r.big?3:2, seg=20;
+    for(let w=0;w<waves;w++){ const rr=R*(1-w*.3); if(rr<=1.5)continue; rctx.lineWidth=(1.7-w*.45)*(1-p*.5);
+      for(let k=0;k<seg;k++){ const hue=(r.h+k/seg*360+p*140+w*50)%360;
+        rctx.strokeStyle="hsla("+hue.toFixed(0)+",100%,"+(light?"46%":"60%")+","+(a*(1-w*.3)).toFixed(3)+")";
+        rctx.beginPath(); rctx.arc(r.x,r.y,rr,k/seg*Math.PI*2,(k+1.06)/seg*Math.PI*2); rctx.stroke();}}}
+  if(fxRings.length)requestAnimationFrame(rTick); else {rRun=false; rctx.setTransform(1,0,0,1,0,0); rctx.clearRect(0,0,fxRp.width,fxRp.height);}
+}
+
 /* tecla V: efectos sí/no */
 document.addEventListener("keydown",e=>{ const t=e.target;
   if(t&&(t.tagName==="INPUT"||t.tagName==="SELECT"||t.tagName==="TEXTAREA"))return;
   if(e.key!=="v"&&e.key!=="V")return;
   const on=!fxOn(); document.documentElement.classList.toggle("fx",on); try{localStorage.setItem("sb77-fx",on?"1":"0");}catch(_){}
-  if(!on){fxUntilt(fxTiltEl);fxTiltEl=null; slides.forEach(s=>{s.style.removeProperty("--px");s.style.removeProperty("--py");});}
+  if(!on){fxUntilt(fxTiltEl);fxTiltEl=null;fxRings.length=0;}
   fxToast.textContent="Efectos 3D: "+(on?"ON":"OFF"); fxToast.classList.add("on"); clearTimeout(fxToast._t); fxToast._t=setTimeout(()=>fxToast.classList.remove("on"),1300);
 });
 { const baseGo=go; go=function(i,fh){ if(fxTiltEl){fxUntilt(fxTiltEl);fxTiltEl=null;} baseGo(i,fh); fxHud(); }; }
